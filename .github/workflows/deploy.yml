@@ -47,6 +47,7 @@ jobs:
           mkdir -p dist
           cp index.html dist/
           cp -R assets visions_in_contrast static dist/
+          mkdir -p dist/how_to_become_football_mvp
           cp how_to_become_football_mvp/README.md dist/how_to_become_football_mvp/
 
       - name: Upload Pages artifact
