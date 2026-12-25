@@ -133,14 +133,14 @@ h2 { font-size: clamp(40px, 5vw, 60px); line-height: 1.05; }
   .project-copy h3, .football-intro h3 { font-size: 43px; }
   .drugs-layout .project-copy { position: static; }
   .chart-card { padding: 12px; }
-  .chart-card iframe { height: 620px; }
+  .chart-card iframe { height: 500px; }
   .chart-hint { display: none; }
   .football-intro { display: block; }
   .football-intro .project-description { margin-top: 20px; }
   .dashboard-panels { min-height: 400px; padding-inline: 10px; }
-  .dashboard-panel iframe { height: 580px; }
-  #panel-position iframe { height: 650px; }
-  #panel-trends iframe { height: 580px; }
+  .dashboard-panel iframe { height: 500px; }
+  #panel-position iframe { height: 540px; }
+  #panel-trends iframe { height: 500px; }
   .panel-caption { align-items: flex-start; font-size: 8px; }
   .club-caption { flex-direction: column; padding: 4px 0 7px; }
   .role-button { padding: 6px 8px; }
@@ -153,9 +153,9 @@ h2 { font-size: clamp(40px, 5vw, 60px); line-height: 1.05; }
 @media (max-width: 480px) {
   .topbar { font-size: 11px; }
   .topbar nav { gap: 12px; font-size: 10px; }
-  h1 { font-size: 61px; }
   .hero-intro { font-size: 14px; }
-  .project-meta { font-size: 8px; }
+  .project-meta { flex-wrap: wrap; gap: 6px 12px; font-size: 8px; }
+  h1 { font-size: clamp(48px, 14vw, 61px); }
   .image-frame { padding: 8px; }
   .image-frame figcaption { font-size: 7px; }
   .dashboard-topline { padding-inline: 10px; font-size: 8px; }

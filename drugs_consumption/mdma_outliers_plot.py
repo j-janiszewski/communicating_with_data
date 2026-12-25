@@ -2,6 +2,7 @@ import plotly.express as px
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
+from mobile_chart import MOBILE_LAYOUT_SCRIPT
 
 
 df = pd.read_csv('data/ww-data-long-2023-05-02.csv')
@@ -184,7 +185,11 @@ def create_plot(df):
 
     fig.update_layout(annotations=annotations)
 
-    fig.write_html("plot2.html")
+    fig.write_html(
+        "plot2.html",
+        config={"responsive": True},
+        post_script=MOBILE_LAYOUT_SCRIPT,
+    )
 
 
 if __name__ == "__main__":

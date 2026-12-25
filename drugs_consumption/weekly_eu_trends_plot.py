@@ -3,6 +3,7 @@ import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 from plotly.express.colors import sample_colorscale
+from mobile_chart import MOBILE_LAYOUT_SCRIPT
 
 def main():
     df = pd.read_csv('data/ww-data-long-2023-05-02.csv')
@@ -143,7 +144,11 @@ def main():
 
     fig.update_layout(annotations=annotations)
 
-    fig.write_html("pplot_weekly_trends.html")
+    fig.write_html(
+        "pplot_weekly_trends.html",
+        config={"responsive": True},
+        post_script=MOBILE_LAYOUT_SCRIPT,
+    )
 
 
 if __name__ == "__main__":

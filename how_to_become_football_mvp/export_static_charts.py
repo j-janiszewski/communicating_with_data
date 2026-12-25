@@ -28,12 +28,54 @@ def main():
 
     for filename, figure in charts.items():
         figure.update_layout(width=None, height=600, autosize=True)
+        mobile_height = 540 if filename == "average_market_value.html" else 500
+        mobile_layout_script = f"""
+const graph = document.getElementById("{{plot_id}}");
+const original = {{
+  height: graph.layout.height,
+  margin: {{ ...graph.layout.margin }},
+  fontSize: graph.layout.font?.size || 12,
+  xTickSize: graph.layout.xaxis?.tickfont?.size || 12,
+  yTickSize: graph.layout.yaxis?.tickfont?.size || 12,
+  titleSize: graph.layout.title?.font?.size || 24,
+  annotationSizes: (graph.layout.annotations || []).map((item) => item.font?.size || 12),
+}};
+let compact = null;
+
+function fitChartToScreen() {{
+  const isCompact = window.matchMedia("(max-width: 560px)").matches;
+  if (isCompact === compact) return;
+  compact = isCompact;
+
+  const changes = {{
+    height: isCompact ? {mobile_height} : original.height,
+    "title.font.size": isCompact ? 18 : original.titleSize,
+    "font.size": isCompact ? 10 : original.fontSize,
+    "xaxis.tickfont.size": isCompact ? 10 : original.xTickSize,
+    "yaxis.tickfont.size": isCompact ? 10 : original.yTickSize,
+    "margin.l": isCompact ? 36 : original.margin.l,
+    "margin.r": isCompact ? 28 : original.margin.r,
+    "margin.t": isCompact ? 66 : original.margin.t,
+    "margin.b": isCompact ? 54 : original.margin.b,
+  }};
+  (graph.layout.annotations || []).forEach((item, index) => {{
+    changes[`annotations[${{index}}].font.size`] = isCompact
+      ? Math.min(original.annotationSizes[index], 10)
+      : original.annotationSizes[index];
+  }});
+  Plotly.relayout(graph, changes);
+}}
+
+window.addEventListener("resize", fitChartToScreen);
+fitChartToScreen();
+"""
         pio.write_html(
             figure,
             file=OUTPUT_DIR / filename,
             include_plotlyjs="directory",
             full_html=True,
             config={"responsive": True},
+            post_script=mobile_layout_script,
         )
 
 
