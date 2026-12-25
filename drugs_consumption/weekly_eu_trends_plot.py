@@ -3,7 +3,7 @@ import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 from plotly.express.colors import sample_colorscale
-from mobile_chart import MOBILE_LAYOUT_SCRIPT
+from mobile_chart import mobile_layout_script
 
 def main():
     df = pd.read_csv('data/ww-data-long-2023-05-02.csv')
@@ -147,7 +147,9 @@ def main():
     fig.write_html(
         "pplot_weekly_trends.html",
         config={"responsive": True},
-        post_script=MOBILE_LAYOUT_SCRIPT,
+        post_script=mobile_layout_script(
+            "Weekly wastewater patterns<br><sup>86 European cities</sup>"
+        ),
     )
 
 

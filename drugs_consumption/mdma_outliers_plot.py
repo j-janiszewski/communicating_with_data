@@ -2,7 +2,7 @@ import plotly.express as px
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
-from mobile_chart import MOBILE_LAYOUT_SCRIPT
+from mobile_chart import mobile_layout_script
 
 
 df = pd.read_csv('data/ww-data-long-2023-05-02.csv')
@@ -188,7 +188,9 @@ def create_plot(df):
     fig.write_html(
         "plot2.html",
         config={"responsive": True},
-        post_script=MOBILE_LAYOUT_SCRIPT,
+        post_script=mobile_layout_script(
+            "MDMA across three cities<br><sup>Prague · Zagreb · Tampere</sup>"
+        ),
     )
 
 
