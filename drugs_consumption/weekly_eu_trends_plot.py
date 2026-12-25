@@ -143,7 +143,6 @@ def main():
 
     fig.update_layout(annotations=annotations)
 
-    fig.show()
     fig.write_html("pplot_weekly_trends.html")
 
 

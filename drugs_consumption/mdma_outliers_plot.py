@@ -184,7 +184,6 @@ def create_plot(df):
 
     fig.update_layout(annotations=annotations)
 
-    fig.show()
     fig.write_html("plot2.html")
 
 

@@ -1,0 +1,66 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: how_to_become_football_mvp/requirements.txt
+
+      - name: Install chart dependencies
+        run: python -m pip install -r how_to_become_football_mvp/requirements.txt
+
+      - name: Generate wastewater charts
+        working-directory: drugs_consumption
+        run: |
+          python weekly_eu_trends_plot.py
+          python mdma_outliers_plot.py
+          python export_static_charts.py
+
+      - name: Generate football charts
+        working-directory: how_to_become_football_mvp
+        run: python export_static_charts.py
+
+      - name: Stage static website
+        run: |
+          mkdir -p dist
+          cp index.html dist/
+          cp -R assets visions_in_contrast static dist/
+          cp how_to_become_football_mvp/README.md dist/how_to_become_football_mvp/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

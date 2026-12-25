@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Selected data storytelling projects from the Communicating with Data class at the University of Coimbra." />
+    <title>Selected work — Communicating with Data</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/portfolio.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="Selected work, back to top"><span class="mark">C</span><span>Selected work</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#about">About this collection</a>
+      </nav>
+      <span class="topbar-note">COIMBRA · 2023—24</span>
+    </header>
+
+    <main id="top">
+      <section class="hero page-shell">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A small collection of class projects</p>
+          <h1>Making data<br /><em>say something.</em></h1>
+          <p class="hero-intro">Three experiments in finding the story inside a dataset — from political language to city rhythms and the economics of football.</p>
+          <a class="text-link" href="#projects">Explore the projects <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-aside" aria-label="Three data storytelling themes">
+          <span class="hero-index">FIELD NOTES / 01—03</span>
+          <div class="orbit orbit-one"><span>WORDS</span></div>
+          <div class="orbit orbit-two"><span>PEOPLE</span></div>
+          <div class="orbit orbit-three"><span>PLACES</span></div>
+          <span class="hero-caption">A project collection<br />from Coimbra, Portugal</span>
+        </div>
+        <div class="hero-bottom"><span>DATA VISUALIZATION</span><span>SCROLL TO DISCOVER ↓</span></div>
+      </section>
+
+      <section class="projects page-shell" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 — 03 / SELECTED PROJECTS</p><h2 id="projects-title">Different questions.<br /><em>Different lenses.</em></h2></div>
+          <p class="section-note">Coursework exploring how thoughtful visual choices can turn raw information into a point of view.</p>
+        </div>
+
+        <article class="project project-words">
+          <div class="project-meta"><span>01 / LANGUAGE & POLITICS</span><span>VISUAL ESSAY</span></div>
+          <div class="project-layout words-layout">
+            <div class="project-copy">
+              <p class="project-kicker">Two speeches, two vocabularies</p>
+              <h3>Visions<br />in Contrast</h3>
+              <p class="project-description">A look at words unique to the inaugural addresses of Barack Obama and Donald Trump. The paired word clouds give each speech its own visual voice.</p>
+              <div class="project-tags"><span>TEXT ANALYSIS</span><span>WORD CLOUD</span></div>
+            </div>
+            <figure class="image-frame wordcloud-frame">
+              <img src="visions_in_contrast/image.jpeg" alt="Side by side word clouds comparing words unique to Barack Obama's 2008 and Donald Trump's 2017 inaugural speeches." />
+              <figcaption><span>01 / 03</span><span>Distinctive language in two inaugural speeches</span></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="project project-drugs">
+          <div class="project-meta"><span>02 / PUBLIC HEALTH & CITIES</span><span>DATA STORY</span></div>
+          <div class="project-layout drugs-layout">
+            <div class="project-copy">
+              <p class="project-kicker">What a city leaves behind</p>
+              <h3>Weekly rhythms<br />in wastewater</h3>
+              <p class="project-description">Wastewater measurements offer a city-scale view of drug consumption. These charts explore how patterns change across the week and between European cities.</p>
+              <div class="project-tags"><span>EUROPEAN CITIES</span><span>WASTEWATER DATA</span></div>
+              <p class="source-note">Based on wastewater monitoring data from the European Monitoring Centre for Drugs and Drug Addiction.</p>
+            </div>
+            <div class="chart-stack">
+              <figure class="chart-card">
+                <div class="chart-heading"><span>01</span><h4>Weekly patterns</h4><span class="chart-hint">INTERACTIVE CHART ↗</span></div>
+                <iframe src="static/charts/drugs/weekly-patterns.html" title="Interactive chart of weekly drug consumption trends across European cities" loading="lazy"></iframe>
+                <a class="chart-open" href="static/charts/drugs/weekly-patterns.html" target="_blank" rel="noopener">Open chart in a new tab ↗</a>
+              </figure>
+              <figure class="chart-card">
+                <div class="chart-heading"><span>02</span><h4>MDMA and the weekend</h4><span class="chart-hint">INTERACTIVE CHART ↗</span></div>
+                <iframe src="static/charts/drugs/mdma-weekend.html" title="Interactive chart comparing weekly MDMA trends in Prague, Zagreb and Tampere" loading="lazy"></iframe>
+                <a class="chart-open" href="static/charts/drugs/mdma-weekend.html" target="_blank" rel="noopener">Open chart in a new tab ↗</a>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="project project-football">
+          <div class="project-meta"><span>03 / SPORT & ECONOMICS</span><span>INTERACTIVE DASHBOARD · STATIC PREVIEW</span></div>
+          <div class="football-intro">
+            <div class="project-copy">
+              <p class="project-kicker">A data-led guide for young players</p>
+              <h3>Footballers’ guide<br />to becoming MVP</h3>
+            </div>
+            <p class="project-description">Could your position, league, club or manager shape your path to the top? Explore the original dashboard’s questions through its exported interactive charts.</p>
+          </div>
+          <div class="dashboard-shell">
+            <div class="dashboard-topline"><div><span class="live-dot"></span><span>STATIC DASHBOARD PREVIEW</span></div><span>TRANSFERMARKT DATA</span></div>
+            <div class="dashboard-tabs" role="tablist" aria-label="Football dashboard views">
+              <button class="dashboard-tab is-active" id="tab-position" role="tab" aria-selected="true" aria-controls="panel-position" data-tab="position">Which position</button>
+              <button class="dashboard-tab" id="tab-trends" role="tab" aria-selected="false" aria-controls="panel-trends" data-tab="trends" tabindex="-1">Trending positions</button>
+              <button class="dashboard-tab" id="tab-league" role="tab" aria-selected="false" aria-controls="panel-league" data-tab="league" tabindex="-1">Which league</button>
+              <button class="dashboard-tab" id="tab-club" role="tab" aria-selected="false" aria-controls="panel-club" data-tab="club" tabindex="-1">Which club</button>
+              <button class="dashboard-tab" id="tab-manager" role="tab" aria-selected="false" aria-controls="panel-manager" data-tab="manager" tabindex="-1">Which manager</button>
+            </div>
+            <div class="dashboard-panels">
+              <section class="dashboard-panel is-active" id="panel-position" role="tabpanel" aria-labelledby="tab-position" data-panel="position">
+                <div class="panel-caption"><span>01 / FIND YOUR PLACE ON THE PITCH</span><span>Hover over the chart to explore</span></div>
+                <iframe src="static/charts/football/average_market_value.html" title="Average player market value by position" loading="lazy"></iframe>
+              </section>
+              <section class="dashboard-panel" id="panel-trends" role="tabpanel" aria-labelledby="tab-trends" data-panel="trends" hidden>
+                <div class="panel-caption"><span>02 / FOLLOW THE GAME’S EVOLUTION</span><span>Hover over the chart to explore</span></div>
+                <iframe src="static/charts/football/plot_value_difference_in_positions.html" title="Player position trends over time" loading="lazy"></iframe>
+              </section>
+              <section class="dashboard-panel" id="panel-league" role="tabpanel" aria-labelledby="tab-league" data-panel="league" hidden>
+                <div class="panel-caption"><span>03 / COMPARE LEAGUES</span><span>Hover over the chart to explore</span></div>
+                <iframe src="static/charts/football/league.html" title="League comparison chart" loading="lazy"></iframe>
+              </section>
+              <section class="dashboard-panel" id="panel-club" role="tabpanel" aria-labelledby="tab-club" data-panel="club" hidden>
+                <div class="panel-caption club-caption"><span>04 / WHERE DO PLAYERS GROW?</span><div class="role-switch" role="group" aria-label="Choose player role"><button class="role-button is-active" aria-pressed="true" data-role="defenders">Defenders</button><button class="role-button" aria-pressed="false" data-role="midfielders">Midfielders</button><button class="role-button" aria-pressed="false" data-role="attackers">Attackers</button></div></div>
+                <iframe class="club-frame" src="static/charts/football/clubs-defenders.html" title="Clubs associated with player value growth for defenders" loading="lazy"></iframe>
+              </section>
+              <section class="dashboard-panel" id="panel-manager" role="tabpanel" aria-labelledby="tab-manager" data-panel="manager" hidden>
+                <div class="panel-caption"><span>05 / THE MANAGER EFFECT</span><span>Hover over the chart to explore</span></div>
+                <iframe src="static/charts/football/manager.html" title="Manager comparison chart" loading="lazy"></iframe>
+              </section>
+            </div>
+            <div class="dashboard-foot"><span>Charts remain interactive: hover, zoom and pan.</span><a href="how_to_become_football_mvp/README.md">About the original project ↗</a></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="about-band" id="about">
+        <div class="page-shell about-inner">
+          <span class="about-index">A NOTE ON THE WORK</span>
+          <div><h2>One class.<br /><em>Three ways to tell a story.</em></h2><p>These projects were created for <strong>Communicating with Data</strong> at the University of Coimbra, Portugal, during the 2023–24 academic year. Each one starts with a dataset and asks how presentation can make its patterns easier to see.</p></div>
+          <a class="back-top" href="#top">Back to top ↑</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer page-shell"><a class="wordmark" href="#top"><span class="mark">C</span><span>Selected work</span></a><span>COMMUNICATING WITH DATA · COIMBRA</span><span>END OF COLLECTION ↗</span></footer>
+    <script>
+      const tabs = [...document.querySelectorAll(".dashboard-tab")];
+      const panels = [...document.querySelectorAll(".dashboard-panel")];
+      function activateTab(tab, moveFocus = false) {
+        tabs.forEach((item) => {
+          const active = item === tab;
+          item.classList.toggle("is-active", active);
+          item.setAttribute("aria-selected", String(active));
+          item.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach((panel) => {
+          const active = panel.dataset.panel === tab.dataset.tab;
+          panel.classList.toggle("is-active", active);
+          panel.hidden = !active;
+        });
+        if (moveFocus) tab.focus();
+      }
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activateTab(tab));
+        tab.addEventListener("keydown", (event) => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (index + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+          activateTab(tabs[next], true);
+        });
+      });
+      const clubFrame = document.querySelector(".club-frame");
+      const roleButtons = [...document.querySelectorAll(".role-button")];
+      const clubCharts = {
+        defenders: ["static/charts/football/clubs-defenders.html", "Clubs associated with player value growth for defenders"],
+        midfielders: ["static/charts/football/clubs-midfielders.html", "Clubs associated with player value growth for midfielders"],
+        attackers: ["static/charts/football/clubs-attackers.html", "Clubs associated with player value growth for attackers"],
+      };
+      roleButtons.forEach((button) => button.addEventListener("click", () => {
+        roleButtons.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle("is-active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        [clubFrame.src, clubFrame.title] = clubCharts[button.dataset.role];
+      }));
+    </script>
+  </body>
+</html>
