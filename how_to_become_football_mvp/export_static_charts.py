@@ -28,6 +28,9 @@ def main():
 
     for filename, figure in charts.items():
         figure.update_layout(width=None, height=600, autosize=True)
+        if filename == "average_market_value.html":
+            figure.update_layout(height=700)
+            figure.update_yaxes(scaleanchor="x", scaleratio=1)
         mobile_height = 540 if filename == "average_market_value.html" else 500
         mobile_layout_script = f"""
 const graph = document.getElementById("{{plot_id}}");
