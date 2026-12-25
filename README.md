@@ -1,16 +1,24 @@
 # Communicating with Data
 
-A static portfolio of three data storytelling projects created for the **Communicating with Data** course at the University of Coimbra during the 2023–24 academic year.
+Can a president’s vocabulary reveal a different worldview? Do wastewater traces show a city’s weekly rhythm? Does a footballer’s market value depend on where and how they play?
 
-The landing page presents:
+This repository brings together three data storytelling projects made for the **Communicating with Data** course at the University of Coimbra in 2023–24.
 
-- **Visions in Contrast** — words unique to the inaugural speeches of Barack Obama and Donald Trump.
-- **Weekly rhythms in wastewater** — drug consumption patterns across days of the week and European cities.
-- **Footballers’ guide to becoming MVP** — interactive charts about player positions, leagues, clubs, and managers.
+## See the results
 
-## Generate interactive charts
+The finished portfolio and interactive charts are live on [GitHub Pages](https://j-janiszewski.github.io/communicating_with_data/).
 
-Generated chart HTML is kept out of Git. To build it locally, install the chart dependencies and run the export scripts from the repository root:
+## The projects
+
+- **Political language** — paired word clouds compare words unique to Barack Obama’s and Donald Trump’s first inaugural addresses.
+- **Wastewater and the week** — interactive charts explore drug use patterns across European cities, including the weekend pattern for MDMA.
+- **Football market value** — Transfermarkt data powers charts about player positions, position trends, leagues, clubs, and managers.
+
+The course was led by Samuel Moniz. The project team was Jan Janiszewski, Nace Sever, and Diogo Fontes.
+
+## Run the site locally
+
+Chart HTML is generated from the Python scripts and source data, so it stays out of Git. From the repository root, install the chart dependencies and generate the charts:
 
 ```sh
 python3 -m pip install -r how_to_become_football_mvp/requirements.txt
@@ -18,18 +26,14 @@ python3 -m pip install -r how_to_become_football_mvp/requirements.txt
 (cd how_to_become_football_mvp && python3 export_static_charts.py)
 ```
 
-## Preview locally
-
-Generate the charts first, then run this from the repository root:
+Then serve the site:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000>. The Pages workflow runs the same generation steps before staging the site, so pushes to `main` rebuild and deploy the charts with the page.
+Open <http://localhost:8000>.
 
-## Publish with GitHub Pages
+## Deployment
 
-The workflow in `.github/workflows/deploy.yml` stages the static site and deploys it to GitHub Pages whenever `main` is updated. It can also be started manually from the repository’s **Actions** tab.
-
-To enable deployment, open **Settings → Pages** in the GitHub repository and set **Build and deployment → Source** to **GitHub Actions**. The site will then be available at <https://j-janiszewski.github.io/communicating_with_data/> after the first successful workflow run.
+The workflow in `.github/workflows/deploy.yml` generates the charts and deploys the site to GitHub Pages when changes are pushed to `main`. You can also start it manually from the repository’s **Actions** tab. In **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**.
