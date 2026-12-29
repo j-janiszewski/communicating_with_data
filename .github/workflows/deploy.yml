@@ -33,10 +33,7 @@ jobs:
 
       - name: Generate wastewater charts
         working-directory: drugs_consumption
-        run: |
-          python weekly_eu_trends_plot.py
-          python mdma_outliers_plot.py
-          python export_static_charts.py
+        run: python export_static_charts.py
 
       - name: Generate football charts
         working-directory: how_to_become_football_mvp
@@ -47,8 +44,6 @@ jobs:
           mkdir -p dist
           cp index.html dist/
           cp -R assets visions_in_contrast static dist/
-          mkdir -p dist/how_to_become_football_mvp
-          cp how_to_become_football_mvp/README.md dist/how_to_become_football_mvp/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

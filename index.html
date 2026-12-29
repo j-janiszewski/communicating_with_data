@@ -39,11 +39,13 @@
           <div class="project-layout words-layout">
             <div class="project-copy">
               <h3>Two presidents,<br />two vocabularies</h3>
-              <p class="project-description">Paired word clouds show the words unique to Barack Obama’s and Donald Trump’s first inaugural addresses.</p>
+              <p class="project-description">Paired word clouds show words that only one of them used: Barack Obama in his 2013 inaugural address, or Donald Trump in his 2017 address.</p>
+              <p class="source-note">Sources: <a href="https://obamawhitehouse.archives.gov/the-press-office/2013/01/21/inaugural-address-president-barack-obama">Obama White House archives</a> and <a href="https://www.politico.com/story/2017/01/full-text-donald-trump-inauguration-speech-transcript-233907">Politico</a>.</p>
             </div>
             <figure class="image-frame wordcloud-frame">
-              <img src="visions_in_contrast/image.jpeg" alt="Side by side word clouds comparing words unique to Barack Obama's 2009 and Donald Trump's 2017 inaugural addresses." />
-              <figcaption><span>OBAMA · 2009</span><span>TRUMP · 2017</span></figcaption>
+              <h4 class="wordcloud-title">Visions in contrast: <span class="obama">Obama’s hope</span> and <span class="trump">Trump’s greatness promise</span></h4>
+              <img src="visions_in_contrast/wordcloud.jpeg" width="1240" height="690" alt="Two portraits made of words. Obama's largest words include generation, freedom and journey. Trump's include protected, dreams and back." />
+              <figcaption><span>OBAMA · 2013</span><span>TRUMP · 2017</span></figcaption>
             </figure>
           </div>
         </article>
@@ -53,7 +55,7 @@
           <div class="project-layout drugs-layout">
             <div class="project-copy">
               <h3>A week in Europe’s<br />wastewater</h3>
-              <p class="project-description">How does drug use vary by day and by city? Wastewater data offers some answers.</p>
+              <p class="project-description">How does drug use vary by day and by city? Wastewater data offers some answers. In the charts, 100% is a city’s average day, so 200% means twice as much as usual.</p>
               <p class="source-note">Source: European Monitoring Centre for Drugs and Drug Addiction, now the European Union Drugs Agency.</p>
             </div>
             <div class="chart-stack">
@@ -63,9 +65,9 @@
                 <a class="chart-open" href="static/charts/drugs/weekly-patterns.html" aria-label="Open the Weekly patterns chart in a new tab" target="_blank" rel="noopener">Open full chart ↗</a>
               </figure>
               <figure class="chart-card">
-                <div class="chart-heading"><span>02</span><h4>The MDMA weekend effect</h4></div>
+                <div class="chart-heading"><span>02</span><h4>Three cities that break the MDMA weekend pattern</h4></div>
                 <iframe src="static/charts/drugs/mdma-weekend.html" title="Interactive chart comparing weekly MDMA trends in Prague, Zagreb and Tampere" loading="lazy"></iframe>
-                <a class="chart-open" href="static/charts/drugs/mdma-weekend.html" aria-label="Open the MDMA weekend effect chart in a new tab" target="_blank" rel="noopener">Open full chart ↗</a>
+                <a class="chart-open" href="static/charts/drugs/mdma-weekend.html" aria-label="Open the Three cities that break the MDMA weekend pattern chart in a new tab" target="_blank" rel="noopener">Open full chart ↗</a>
               </figure>
             </div>
           </div>
@@ -77,7 +79,7 @@
             <div class="project-copy">
               <h3>How to raise<br />your market value</h3>
             </div>
-            <p class="project-description">Do position, league, club and manager affect a player’s market value? Explore Transfermarkt data in interactive charts.</p>
+            <p class="project-description">How does a player’s market value relate to position, league, club and manager? Explore Transfermarkt data in interactive charts.</p>
           </div>
           <div class="dashboard-shell">
             <div class="dashboard-tabs" role="tablist" aria-label="Football dashboard views">
@@ -92,21 +94,22 @@
                 <iframe src="static/charts/football/average_market_value.html" title="Average player market value by position" loading="lazy"></iframe>
               </section>
               <section class="dashboard-panel" id="panel-trends" role="tabpanel" aria-labelledby="tab-trends" data-panel="trends" hidden>
-                <iframe src="static/charts/football/plot_value_difference_in_positions.html" title="Player position trends over time" loading="lazy"></iframe>
+                <iframe data-src="static/charts/football/plot_value_difference_in_positions.html" title="Player position trends over time" loading="lazy"></iframe>
               </section>
               <section class="dashboard-panel" id="panel-league" role="tabpanel" aria-labelledby="tab-league" data-panel="league" hidden>
-                <iframe src="static/charts/football/league.html" title="League comparison chart" loading="lazy"></iframe>
+                <iframe data-src="static/charts/football/league.html" title="League comparison chart" loading="lazy"></iframe>
               </section>
               <section class="dashboard-panel" id="panel-club" role="tabpanel" aria-labelledby="tab-club" data-panel="club" hidden>
                 <div class="panel-caption club-caption"><div class="role-switch" role="group" aria-label="Choose player role"><button class="role-button is-active" aria-pressed="true" data-role="defenders">Defenders</button><button class="role-button" aria-pressed="false" data-role="midfielders">Midfielders</button><button class="role-button" aria-pressed="false" data-role="attackers">Attackers</button></div></div>
-                <iframe class="club-frame" src="static/charts/football/clubs-defenders.html" title="Clubs associated with player value growth for defenders" loading="lazy"></iframe>
+                <iframe class="club-frame" data-src="static/charts/football/clubs-defenders.html" title="Clubs associated with player value growth for defenders" loading="lazy"></iframe>
               </section>
               <section class="dashboard-panel" id="panel-manager" role="tabpanel" aria-labelledby="tab-manager" data-panel="manager" hidden>
-                <iframe src="static/charts/football/manager.html" title="Manager comparison chart" loading="lazy"></iframe>
+                <iframe data-src="static/charts/football/manager.html" title="Manager comparison chart" loading="lazy"></iframe>
               </section>
             </div>
-            <div class="dashboard-foot"><span>Hover, zoom and pan to explore.</span><a href="how_to_become_football_mvp/README.md">Project notes ↗</a></div>
+            <div class="dashboard-foot"><span>Hover, zoom and pan to explore.</span><a href="https://github.com/j-janiszewski/communicating_with_data/blob/main/how_to_become_football_mvp/README.md" target="_blank" rel="noopener">Method and limitations ↗</a></div>
           </div>
+          <p class="method-note">League, club and manager charts follow players first valued there before age 21, up to age 24. ×1.50 means a typical player’s value was multiplied by 1.5 each year. Some groups are small, and the results show associations, not causes.</p>
         </article>
       </section>
 
@@ -137,6 +140,12 @@
           const active = panel.dataset.panel === tab.dataset.tab;
           panel.classList.toggle("is-active", active);
           panel.hidden = !active;
+          // Plotly can't measure text in a hidden frame, so load each chart when its tab opens.
+          const frame = panel.querySelector("iframe[data-src]");
+          if (active && frame) {
+            frame.src = frame.dataset.src;
+            frame.removeAttribute("data-src");
+          }
         });
         if (moveFocus) tab.focus();
       }
