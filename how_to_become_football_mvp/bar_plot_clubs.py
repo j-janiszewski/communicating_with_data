@@ -1,101 +1,54 @@
-"""
-This module contains code used to create plot with clubs 
-that are increasing value of football players most . 
-"""
+"""Clubs associated with the fastest value growth among young players."""
+
 import pandas as pd
 import plotly.graph_objects as go
 
 
-def create_plot_club_increasing_value(position: str):
-    # colors = {"Attackers": "#BB4430", "Defenders": "#53917E", "Midfielders": "#7EBDC2"}
-
-    colors = {
-        "Defenders": "#A9D78E",
-        "Midfielders": "#9DC3C2",
-        "Attackers": "#6B97C3",
-    }
+COLORS = {
+    "Defenders": "#A9D78E",
+    "Midfielders": "#9DC3C2",
+    "Attackers": "#6B97C3",
+}
 
 
+def create_plot_club_increasing_value(position: str) -> go.Figure:
     df = pd.read_csv("data/club_value_increase.csv")
-    df = df[df["position"] == position[:-1]]
-    df = df.sort_values(by="value_increase", ascending=False)
+    df = df[df["position"] == position[:-1]].sort_values("value_increase")
 
-    fig = go.Figure()
-
-    fig.add_trace(
+    fig = go.Figure(
         go.Bar(
             x=df["value_increase"],
-            y=list(range(10, 0, -1)),
-            name="att",
-            marker=dict(
-                color=colors[position],
-                line=dict(color=colors[position], width=1),
-            ),
+            y=df["club_name"],
             orientation="h",
+            marker_color=COLORS[position],
+            text=[
+                f"×{value:.2f} ({players} players)"
+                for value, players in zip(df["value_increase"], df["players"])
+            ],
+            textposition="outside",
+            textfont=dict(family="Arial", size=12, color="black"),
+            cliponaxis=False,
+            hoverinfo="skip",
         )
     )
-
     fig.update_layout(
         title=dict(
-            text="If you have a chance, pick one of this clubs <br><sup>Not all clubs are equally good at increasing value of players in different positions</sup>",
-            font_size=30,
+            text="If you have a chance, pick one of these clubs<br>"
+            f"<sup>Median yearly value multiplier for young {position.lower()}</sup>",
+            font_size=26,
             font_family="Arial",
-            x=0.25,
+            x=0.05,
         ),
-        yaxis=dict(
-            showgrid=False,
-            showline=False,
-            showticklabels=False,
-            domain=[0, 1],
-        ),
+        yaxis=dict(showgrid=False, automargin=True, ticksuffix=" "),
         xaxis=dict(
-            zeroline=False,
-            showline=False,
-            showticklabels=False,
-            showgrid=True,
-            domain=[0.2, 0.8],
+            visible=False, range=[0, df["value_increase"].max() * 1.4], fixedrange=True
         ),
+        margin=dict(l=150, r=30, t=90, b=30),
         showlegend=False,
         plot_bgcolor="white",
     )
-
-    # add annotations
-    for i in range(0, 10):
-        for j, df in enumerate([df]):
-            idx = 10 - i - 1
-            fig.add_annotation(
-                dict(
-                    xref="x",
-                    yref="y",
-                    x=0,
-                    y=i + 1,
-                    text=df["club_name"].iloc[idx][:20],
-                    font=dict(family="Arial", size=12, color="black"),
-                    showarrow=False,
-                    align="right",
-                    xanchor="right",
-                )
-            )
-            # add value to each bar
-            fig.add_annotation(
-                dict(
-                    xref="x",
-                    yref="y",
-                    x=df["value_increase"].iloc[idx],
-                    y=i + 1,
-                    text=str(round(df["value_increase"].iloc[idx], 2)),
-                    font=dict(family="Arial", size=12, color="black"),
-                    showarrow=False,
-                    align="left",
-                    xanchor="left",
-                )
-            )
-
     return fig
 
 
 if __name__ == "__main__":
-    fig = create_plot_club_increasing_value("Attackers")
-    fig.show()
-    # save as html
-    fig.write_html("images/attacker.html")
+    create_plot_club_increasing_value("Attackers").show()

@@ -1,10 +1,39 @@
-"""
-This module contains code used to create plot representing mean value 
-of football players playing on certain positions. 
-"""
+"""Mean value of the most valuable players in the top five leagues, by position."""
+
 import pandas as pd
 import plotly.graph_objects as go
-from PIL import Image
+
+
+YEAR = 2023
+TOP_PLAYERS = 500
+MIN_PLAYERS = 5
+MAX_CIRCLE_SIZE = 56
+FIELD_LINE = dict(color="#B9BFBA", width=2)
+
+COLORS = {
+    "Goalkeeper": "#CCE47E",
+    "Defender": "#A9D78E",
+    "Midfielder": "#9DC3C2",
+    "Attacker": "#6B97C3",
+}
+SMALL_SAMPLE_COLOR = "#E3E5E1"
+
+# Position: (x, y, group). The pitch runs from the bottom goal to the top goal.
+POSITIONS = {
+    "Goalkeeper": (0, 0, "Goalkeeper"),
+    "Centre-Back": (0, 0.85, "Defender"),
+    "Left-Back": (-0.85, 1, "Defender"),
+    "Right-Back": (0.85, 1, "Defender"),
+    "Defensive Midfield": (0, 1.65, "Midfielder"),
+    "Central Midfield": (0, 2.4, "Midfielder"),
+    "Left Midfield": (-0.85, 2.4, "Midfielder"),
+    "Right Midfield": (0.85, 2.4, "Midfielder"),
+    "Attacking Midfield": (0, 3.15, "Midfielder"),
+    "Second Striker": (0, 3.9, "Attacker"),
+    "Left Winger": (-0.85, 4.1, "Attacker"),
+    "Right Winger": (0.85, 4.1, "Attacker"),
+    "Centre-Forward": (0, 4.8, "Attacker"),
+}
 
 
 def filter_only_players_from_top5(df):
@@ -21,206 +50,81 @@ def filter_only_players_from_top5(df):
     return df[df["player_club_id"].isin(top5_league_club_ids)]
 
 
-def number_of_players_per_position(df, year):
-    df["year"] = [int(date.split("-")[0]) for date in df["date"]]
-    df = df[df["year"] == year]
-    df = df.drop_duplicates(subset="player_id")
-    df = df.sort_values(by="market_value_in_eur", ascending=False).head(500)
-    df = df.groupby("sub_position").mean("market_value_in_eur")
-
-    position_dict = {}
-    for position in df.index:
-        position_dict[position] = df.loc[position, "market_value_in_eur"]
-    return position_dict
+def values_per_position(df: pd.DataFrame) -> pd.DataFrame:
+    """Return the mean value and player count for each position."""
+    df = df[df["date"].str.startswith(str(YEAR))].drop_duplicates(subset="player_id")
+    df = df.sort_values(by="market_value_in_eur", ascending=False).head(TOP_PLAYERS)
+    return df.groupby("sub_position")["market_value_in_eur"].agg(["mean", "count"])
 
 
-def create_plot_value_per_position():
-    player_valuations = pd.read_csv("data/player_valuations_with_age.csv")
-    player_valuations = filter_only_players_from_top5(player_valuations)
-    values = number_of_players_per_position(player_valuations.copy(), 2023)
-    coordinates = {
-        "Attacking Midfield": (0, 3.15),
-        "Second Striker": (0, 3.9),
-        "Centre-Back": (0, 0.8),
-        "Right Winger": (0.8, 4),
-        "Right Midfield": (1, 2.4),
-        "Left-Back": (-0.8, 1),
-        "Centre-Forward": (0, 4.6),
-        "Left Midfield": (-1, 2.4),
-        "Defensive Midfield": (0, 1.65),
-        "Left Winger": (-0.8, 4),
-        "Goalkeeper": (0, 0),
-        "Right-Back": (0.8, 1),
-        "Central Midfield": (0, 2.4),
-    }
-    colors = {
-        "Goalkeeper": "#CCE47E",
-        "Defender": "#A9D78E",
-        "Midfielder": "#9DC3C2",
-        "Attacker": "#6B97C3",
-    }
-    position_groups = {
-        "Attacking Midfield": "Midfielder",
-        "Second Striker": "Attacker",
-        "Centre-Back": "Defender",
-        "Right Winger": "Attacker",
-        "Right Midfield": "Midfielder",
-        "Left-Back": "Defender",
-        "Centre-Forward": "Attacker",
-        "Left Midfield": "Midfielder",
-        "Defensive Midfield": "Midfielder",
-        "Left Winger": "Attacker",
-        "Goalkeeper": "Goalkeeper",
-        "Right-Back": "Defender",
-        "Central Midfield": "Midfielder",
-    }
+def add_field(fig: go.Figure) -> None:
+    """Draw the pitch, halfway line, centre circle and penalty areas."""
+    shapes = [
+        ("rect", -1.3, -0.4, 1.3, 5.2),
+        ("line", -1.3, 2.4, 1.3, 2.4),
+        ("circle", -0.35, 1.91, 0.35, 2.89),
+        ("rect", -0.77, -0.4, 0.77, 0.48),
+        ("rect", -0.77, 4.32, 0.77, 5.2),
+    ]
+    for kind, x0, y0, x1, y1 in shapes:
+        fig.add_shape(type=kind, x0=x0, y0=y0, x1=x1, y1=y1, line=FIELD_LINE, layer="below")
 
-    fig = go.Figure()
 
-    for position in coordinates:
-        # print(position)
+def create_plot_value_per_position() -> go.Figure:
+    valuations = pd.read_csv("data/player_valuations_with_age.csv")
+    stats = values_per_position(filter_only_players_from_top5(valuations)).loc[list(POSITIONS)]
+    # Circle area, not diameter, is proportional to value.
+    sizes = MAX_CIRCLE_SIZE * (stats["mean"] / stats["mean"].max()) ** 0.5
+    enough_players = stats["count"] >= MIN_PLAYERS
+    xs, ys, groups = zip(*POSITIONS.values())
 
-        fig.add_trace(
-            go.Scatter(
-                x=[coordinates[position][0]],
-                y=[coordinates[position][1]],
-                mode="markers",
-                marker=dict(
-                    size=values[position] / 600000,
-                    color=colors[position_groups[position]],
-                    opacity=1,
-                ),
-                name=position,
-                text=position,
-                hoverinfo="text",
-            )
+    fig = go.Figure(
+        go.Scatter(
+            x=xs,
+            y=ys,
+            mode="markers+text",
+            marker=dict(
+                size=sizes,
+                color=[
+                    COLORS[group] if enough else SMALL_SAMPLE_COLOR
+                    for group, enough in zip(groups, enough_players)
+                ],
+                opacity=1,
+            ),
+            text=[f"{value / 1_000_000:.1f}M" for value in stats["mean"]],
+            textfont=dict(family="Arial", size=13, color="black"),
+            customdata=list(zip(POSITIONS, stats["count"])),
+            hovertemplate="%{customdata[0]}: €%{text}<br>%{customdata[1]} players<extra></extra>",
         )
-
-        # add annotations for the increase_per_position
-    annotations = []
-    for position in coordinates:
-        # get the radius of the circle
-        # r = 0.25
-        r = (values[position] / (600000 * 3.14)) ** 0.5
-        y = coordinates[position][1] - r / 10 + 0.07
-        annotations.append(
-            dict(
-                xref="x",
-                yref="y",
-                x=coordinates[position][0],
-                y=y,
-                text=position,
-                font=dict(
-                    family="Arial", size=14, color=colors[position_groups[position]]
-                ),
-                showarrow=False,
-            )
-        )
-        annotations.append(
-            dict(
-                xref="x",
-                yref="y",
-                x=coordinates[position][0],
-                y=coordinates[position][1],
-                text=f"{round(values[position] / 1000000, 1)}M",
-                font=dict(family="Arial", size=14, color="black"),
-                showarrow=False,
-            )
-        )
-    fig.update_layout(annotations=annotations)
-
-    # add black lines that represent the field
-    fig.add_shape(
-        type="line",
-        x0=-1.3,
-        y0=-0.4,
-        x1=1.3,
-        y1=-0.4,
-        line=dict(color="Black", width=2),
     )
-    fig.add_shape(
-        type="line",
-        x0=-1.3,
-        y0=5.2,
-        x1=1.3,
-        y1=5.2,
-        line=dict(color="Black", width=2),
-    )
-    fig.add_shape(
-        type="line",
-        x0=-1.3,
-        y0=-0.4,
-        x1=-1.3,
-        y1=5.2,
-        line=dict(color="Black", width=2),
-    )
-    fig.add_shape(
-        type="line", x0=1.3, y0=-0.4, x1=1.3, y1=5.2, line=dict(color="Black", width=2)
-    )
-    # line in the middle
-    fig.add_shape(
-        type="line", x0=-1.3, y0=2.5, x1=1.3, y1=2.5, line=dict(color="Black", width=2)
-    )
-    # circle in the middle
-    fig.add_shape(
-        type="circle",
-        xref="x",
-        yref="y",
-        x0=-0.41,
-        y0=1.75,
-        x1=0.41,
-        y1=3.25,
-        line_color="Black",
-        line_width=2,
-    )
-    # goalkeepers area
-    fig.add_shape(
-        type="line", x0=-0.7, y0=0.6, x1=0.7, y1=0.6, line=dict(color="Black", width=2)
-    )
-    fig.add_shape(
-        type="line",
-        x0=-0.7,
-        y0=-0.4,
-        x1=-0.7,
-        y1=0.6,
-        line=dict(color="Black", width=2),
-    )
-    fig.add_shape(
-        type="line", x0=0.7, y0=-0.4, x1=0.7, y1=0.6, line=dict(color="Black", width=2)
-    )
-    # goalkeepers area on the other side
-    fig.add_shape(
-        type="line", x0=-0.7, y0=4.4, x1=0.7, y1=4.4, line=dict(color="Black", width=2)
-    )
-    fig.add_shape(
-        type="line",
-        x0=-0.7,
-        y0=5.20,
-        x1=-0.7,
-        y1=4.4,
-        line=dict(color="Black", width=2),
-    )
-    fig.add_shape(
-        type="line", x0=0.7, y0=5.20, x1=0.7, y1=4.4, line=dict(color="Black", width=2)
-    )
-
+    add_field(fig)
     fig.update_layout(
+        annotations=[
+            dict(
+                x=x, y=y, yshift=-(size / 2 + 8), text=position, showarrow=False,
+                font=dict(family="Arial", size=12, color="#202B2A"),
+            )
+            for position, x, y, size in zip(POSITIONS, xs, ys, sizes)
+        ],
         width=700,
-        height=700,
-        margin=dict(l=100, r=50, t=50, b=50),
+        height=740,
+        margin=dict(l=30, r=30, t=90, b=20),
         plot_bgcolor="rgba(0,0,0,0)",
-        title="You are fast and shoot good? Go for left wing<br><sup>If not avoid being left mid or right mid</sup>",
-        title_font_size=30,
-        title_font_family="Arial",
-        title_x=0.05,
-        xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-        yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+        title=dict(
+            text="Left wingers have the highest average value<br>"
+            f"<sup>Mean value in euros, {TOP_PLAYERS} most valuable players in the top five leagues, "
+            f"{YEAR}. Grey: fewer than {MIN_PLAYERS} players.</sup>",
+            font_size=24,
+            font_family="Arial",
+            x=0.05,
+        ),
+        xaxis=dict(visible=False, range=[-1.35, 1.35]),
+        # The ratio gives the pitch its real 68 x 105 m proportions.
+        yaxis=dict(visible=False, range=[-0.45, 5.25], scaleanchor="x", scaleratio=0.717),
         showlegend=False,
     )
     return fig
 
 
 if __name__ == "__main__":
-    fig = create_plot_value_per_position()
-    fig.show()
-    fig.write_html("images/average_market_value.html")
+    create_plot_value_per_position().show()

@@ -10,9 +10,9 @@ The finished portfolio and interactive charts are live on [GitHub Pages](https:/
 
 ## The projects
 
-- **Political language** — paired word clouds compare words unique to Barack Obama’s and Donald Trump’s first inaugural addresses.
-- **Wastewater and the week** — interactive charts explore drug use patterns across European cities, including the weekend pattern for MDMA.
-- **Football market value** — Transfermarkt data powers charts about player positions, position trends, leagues, clubs, and managers.
+- **Political language** — paired word clouds compare words that only one of them used: Barack Obama in 2013 or Donald Trump in 2017, in their inaugural addresses.
+- **Wastewater and the week** — interactive charts explore drug use patterns across European cities, including three that break the weekend pattern for MDMA.
+- **Football market value** — Transfermarkt data powers charts about player positions, position trends, leagues, clubs, and managers. See its [method and limitations](how_to_become_football_mvp/README.md).
 
 The course was led by Samuel Moniz. The project team was Jan Janiszewski, Nace Sever, and Diogo Fontes.
 
@@ -22,7 +22,7 @@ Chart HTML is generated from the Python scripts and source data, so it stays out
 
 ```sh
 python3 -m pip install -r how_to_become_football_mvp/requirements.txt
-(cd drugs_consumption && python3 weekly_eu_trends_plot.py && python3 mdma_outliers_plot.py && python3 export_static_charts.py)
+(cd drugs_consumption && python3 export_static_charts.py)
 (cd how_to_become_football_mvp && python3 export_static_charts.py)
 ```
 

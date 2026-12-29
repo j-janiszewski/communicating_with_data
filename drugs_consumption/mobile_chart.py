@@ -23,19 +23,28 @@ let compact = null;
 
 function fitChartToScreen() {
   const isCompact = window.matchMedia("(max-width: 560px)").matches;
-  if (isCompact === compact) return;
+  const width = graph.offsetWidth;
+  if (!width) return;
+  if (isCompact === compact) {
+    if (width !== graph.layout.width) Plotly.relayout(graph, { width });
+    return;
+  }
   compact = isCompact;
+  graph.style.height = `${isCompact ? 540 : original.height}px`;
 
   const changes = {
-    height: isCompact ? 500 : original.height,
-    "margin.l": isCompact ? 36 : original.margin.l,
-    "margin.r": isCompact ? 36 : original.margin.r,
-    "margin.t": isCompact ? 88 : original.margin.t,
-    "margin.b": isCompact ? 112 : original.margin.b,
+    width,
+    height: isCompact ? 540 : original.height,
+    "margin.l": isCompact ? 24 : original.margin.l,
+    "margin.r": isCompact ? 24 : original.margin.r,
+    "margin.t": isCompact ? 96 : original.margin.t,
+    "margin.b": isCompact ? 150 : original.margin.b,
     showlegend: isCompact ? true : original.showLegend,
     "legend.orientation": isCompact ? "h" : "v",
     "legend.x": 0,
-    "legend.y": isCompact ? -0.25 : 1,
+    "legend.y": isCompact ? -0.14 : 1,
+    "legend.entrywidth": isCompact ? 0.5 : null,
+    "legend.entrywidthmode": isCompact ? "fraction" : "pixels",
     "legend.font.size": isCompact ? 9 : 12,
     "xaxis.tickangle": isCompact ? 0 : original.xTickAngle,
     "xaxis.tickmode": isCompact ? "array" : "auto",
@@ -49,7 +58,7 @@ function fitChartToScreen() {
     const isSource = typeof original.annotations[index].text === "string"
       && original.annotations[index].text.startsWith("Source:");
     changes[`annotations[${index}].font.size`] = isCompact
-      ? (isTitle ? 18 : Math.min(original.annotations[index].size, 10))
+      ? (isTitle ? 16 : Math.min(original.annotations[index].size, 10))
       : original.annotations[index].size;
     changes[`annotations[${index}].visible`] = isCompact
       ? (isTitle || isSource || item.showarrow === true)
@@ -57,13 +66,14 @@ function fitChartToScreen() {
     if (isTitle) changes[`annotations[${index}].text`] = isCompact
       ? mobileTitle
       : original.annotations[index].text;
-    if (isSource) changes[`annotations[${index}].y`] = isCompact ? -0.4 : original.annotations[index].y;
+    if (isSource) changes[`annotations[${index}].y`] = isCompact ? -0.38 : original.annotations[index].y;
   });
   Plotly.relayout(graph, changes);
 }
 
-window.addEventListener("resize", fitChartToScreen);
-fitChartToScreen();
+// Setting a height turns off Plotly's own resizing, so follow the container's width.
+// This also covers charts that load in a hidden tab, before their frame has a width.
+new ResizeObserver(fitChartToScreen).observe(graph);
 """
 
 
